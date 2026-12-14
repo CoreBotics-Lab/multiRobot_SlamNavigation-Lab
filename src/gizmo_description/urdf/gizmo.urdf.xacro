@@ -1,14 +1,17 @@
 <?xml version="1.0" ?>
 <robot name="gizmo" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
+    <!-- Robot namespace prefix passed at launch (e.g., 'robot1', without slashes) -->
     <xacro:arg name="prefix" default="" />
-    <xacro:property name="_raw_prefix" value="$(arg prefix)" />
-    <!-- Strip all leading and trailing slashes first -->
-    <xacro:property name="_prefix" value="${_raw_prefix.strip('/')}" />
     <!-- If not empty, add trailing slash for TF; otherwise keep empty -->
-    <xacro:property name="tf_prefix" value="${(_prefix + '/') if _prefix else ''}" />
-    <!-- Always start with '/' for ROS topics -->
-    <xacro:property name="topic_prefix" value="${('/' + _prefix + '/') if _prefix else '/'}" />
+    <xacro:if value="${'$(arg prefix)' != ''}">
+        <xacro:property name="tf_prefix" value="$(arg prefix)/" />
+        <xacro:property name="topic_prefix" value="/$(arg prefix)/" />
+    </xacro:if>
+    <xacro:unless value="${'$(arg prefix)' != ''}">
+        <xacro:property name="tf_prefix" value="" />
+        <xacro:property name="topic_prefix" value="/" />
+    </xacro:unless>
 
     <xacro:include filename="$(find gizmo_description)/urdf/include/robot_components/gizmo_mobile_base.xacro" />
     <xacro:include filename="$(find gizmo_description)/urdf/include/gazebo_components/gizmo_mobile_base.gazebo.xacro" />
