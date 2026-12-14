@@ -30,7 +30,9 @@
     "cmake.ignoreCMakeListsMissing": true,
 
     // --- URDF Visualizer Extension ---
-    "urdf-visualizer.packages": {},
+    "urdf-visualizer.packages": {
+        "gizmo_description": "${workspaceFolder}/src/gizmo_description",
+    },
 
     // --- Performance & Exclusions (Keeps VS Code snappy) ---
     "git.autofetch": false,
